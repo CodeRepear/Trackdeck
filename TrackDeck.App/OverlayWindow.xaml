@@ -1,0 +1,89 @@
+<Window x:Class="TrackDeck.App.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TrackDeck Overlay"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        IsHitTestVisible="False"
+        ResizeMode="NoResize">
+  <WindowChrome.WindowChrome>
+    <WindowChrome GlassFrameThickness="-1" CaptionHeight="0" CornerRadius="0" ResizeBorderThickness="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+
+  <!-- Edge-to-edge trackpad surface: zero margin so visuals match exact 0..1 touch hitboxes -->
+  <Grid x:Name="RootGrid" Background="Transparent" ClipToBounds="True">
+    <Canvas x:Name="PadCanvas" SizeChanged="PadCanvas_SizeChanged"/>
+
+    <!-- Centered Acrylic Meter / Action Readout -->
+    <Border x:Name="CenterFeedbackCard"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            CornerRadius="10"
+            Padding="12,7"
+            MaxWidth="188"
+            Opacity="0"
+            Visibility="Collapsed"
+            Background="#2EFFFFFF"
+            BorderBrush="#48FFFFFF"
+            BorderThickness="1">
+      <StackPanel Orientation="Vertical" HorizontalAlignment="Center">
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Viewbox Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,6,0">
+            <Canvas Width="24" Height="24">
+              <Path x:Name="CenterIconPath"
+                    Stroke="#FFFFFF"
+                    StrokeThickness="1.9"
+                    StrokeStartLineCap="Round"
+                    StrokeEndLineCap="Round"
+                    StrokeLineJoin="Round"
+                    Fill="Transparent"/>
+            </Canvas>
+          </Viewbox>
+          <TextBlock x:Name="CenterValueText"
+                     Text="50%"
+                     Foreground="#FFFFFF"
+                     FontFamily="Segoe UI"
+                     FontSize="15"
+                     FontWeight="SemiBold"
+                     VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+
+        <Grid x:Name="CenterBarTrack"
+              Width="118"
+              Height="12"
+              Margin="0,5,0,0"
+              Visibility="Collapsed">
+          <Border Background="#42FFFFFF" CornerRadius="2.5" Height="4.5" VerticalAlignment="Center"/>
+          <Border x:Name="CenterBarFill"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center"
+                  Height="4.5"
+                  Width="0"
+                  CornerRadius="2.5"
+                  Background="#FFFFFF"/>
+          <Ellipse x:Name="CenterBarKnob"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Width="11"
+                   Height="11"
+                   Fill="#FFFFFF"
+                   Stroke="#55000000"
+                   StrokeThickness="0.6"
+                   Margin="-5.5,0,0,0"/>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Border x:Name="OuterBorder"
+            BorderBrush="#36FFFFFF"
+            BorderThickness="1"
+            CornerRadius="8"
+            IsHitTestVisible="False"/>
+  </Grid>
+</Window>
